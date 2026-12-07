@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babbo Natale Segreto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1f1a;--bg2:#163028;--card:#fbf7ef;--ink:#1d2421;--muted:#6b726d;
+  --red:#c8322f;--red-d:#a12624;--gold:#e2b04a;--green:#2f6b4f;--line:#e6dfd0;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(1200px 600px at 50% -10%,#24473a 0%,var(--bg) 60%) fixed,var(--bg);
+  display:flex;flex-direction:column;align-items:center;padding:32px 16px 64px;overflow-x:hidden;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:1;width:100%;max-width:560px}
+header{text-align:center;color:#fff;margin-bottom:24px}
+header .hat{font-size:44px;line-height:1}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(30px,7vw,42px);margin:8px 0 4px;letter-spacing:-.5px}
+header p{margin:0;color:#c9d8d0}
+.card{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35);margin-bottom:16px}
+h2{font-family:Fraunces,serif;font-size:20px;margin:0 0 4px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+input,select{
+  width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+}
+input:focus,select:focus{outline:none;border-color:var(--green)}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}}
+button{
+  font:inherit;font-weight:600;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;transition:transform .08s,background .15s;
+}
+button:active{transform:scale(.97)}
+.btn{background:var(--red);color:#fff}
+.btn:hover{background:var(--red-d)}
+.btn-ghost{background:#efe8d8;color:var(--ink)}
+.btn-ghost:hover{background:#e6dcc6}
+.btn-big{width:100%;padding:15px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 12px;font-weight:500}
+.chip button{background:#f3ede0;width:24px;height:24px;padding:0;border-radius:50%;font-size:14px;line-height:1;color:var(--muted)}
+.chip button:hover{background:var(--red);color:#fff}
+.empty{color:var(--muted);font-size:14px;margin-top:12px}
+.pairs{list-style:none;padding:0;margin:12px 0 0}
+.pairs li{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#fff;border:1.5px solid var(--line);border-radius:12px;margin-bottom:6px;font-size:14px}
+.pairs li button{background:none;color:var(--muted);padding:2px 6px}
+.links{list-style:none;padding:0;margin:0}
+.links li{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.links li:last-child{border-bottom:0}
+.links .name{flex:1;font-weight:600}
+.links button{padding:8px 12px;font-size:14px}
+.wa{background:#25d366;color:#fff}
+.wa:hover{background:#1fb457}
+.error{background:#fde8e7;color:var(--red-d);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1d2421;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;transition:transform .25s;z-index:10}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.reveal{text-align:center}
+.gift{font-size:96px;line-height:1;cursor:pointer;user-select:none;display:inline-block;margin:8px 0 16px;transition:transform .2s}
+.gift:hover{transform:rotate(-6deg) scale(1.05)}
+.gift.shake{animation:shake .6s}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+.recipient{font-family:Fraunces,serif;font-size:clamp(36px,10vw,56px);font-weight:800;color:var(--red);margin:4px 0 8px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.meta span{background:#efe8d8;border-radius:999px;padding:6px 12px;font-size:14px}
+.hidden{display:none!important}
+footer{text-align:center;color:#8fa79b;font-size:13px;margin-top:8px}
+footer a{color:#c9d8d0}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<header>
+  <div class="hat">🎅</div>
+  <h1>Babbo Natale Segreto</h1>
+  <p id="subtitle">Estrai i nomi e manda a ognuno il suo link segreto</p>
+</header>
+
+<main id="organizer">
+  <section class="card">
+    <h2>Partecipanti</h2>
+    <p class="hint">Aggiungi almeno 3 persone.</p>
+    <form id="addForm" class="row">
+      <input id="nameInput" placeholder="Nome" autocomplete="off" maxlength="40">
+      <button class="btn" type="submit" style="flex:0 0 auto">Aggiungi</button>
+    </form>
+    <div id="chips" class="chips"></div>
+  </section>
+
+  <section class="card">
+    <h2>Coppie da evitare</h2>
+    <p class="hint">Facoltativo: chi non deve pescare chi (es. fidanzati). Vale in entrambi i sensi.</p>
+    <div class="row">
+      <select id="exA"></select>
+      <select id="exB"></select>
+      <button id="addEx" class="btn-ghost" type="button" style="flex:0 0 auto">+</button>
+    </div>
+    <ul id="exList" class="pairs"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Dettagli</h2>
+    <p class="hint">Facoltativi, compaiono a chi apre il link.</p>
+    <div class="grid2">
+      <div><label for="budget">Budget</label><input id="budget" placeholder="es. 20 €" maxlength="20"></div>
+      <div><label for="date">Data scambio</label><input id="date" placeholder="es. 24 dicembre" maxlength="30"></div>
+    </div>
+    <div id="error" class="error hidden"></div>
+    <button id="draw" class="btn btn-big" style="margin-top:16px">🎁 Estrai</button>
+  </section>
+
+  <section id="results" class="card hidden">
+    <h2>Link segreti</h2>
+    <p class="hint">Manda a ognuno il suo link: vedrà solo a chi deve fare il regalo. Nemmeno tu lo vedi qui.</p>
+    <ul id="links" class="links"></ul>
+  </section>
+</main>
+
+<main id="participant" class="hidden">
+  <section class="card reveal">
+    <h2 id="hello"></h2>
+    <div id="closed">
+      <p class="hint">Tocca il pacchetto per scoprire a chi farai il regalo.</p>
+      <div id="gift" class="gift" role="button" tabindex="0" aria-label="Apri il regalo">🎁</div>
+    </div>
+    <div id="opened" class="hidden">
+      <p class="hint" style="margin:0">Quest'anno fai il regalo a</p>
+      <div id="recipient" class="recipient"></div>
+      <p class="hint" style="margin:0">Acqua in bocca! 🤫</p>
+      <div id="meta" class="meta"></div>
+    </div>
+  </section>
+</main>
+
+<footer><a id="homeLink" href="./" class="hidden">Organizza un nuovo Babbo Natale Segreto</a></footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const DEFAULT_NAMES = [
+  "Giulia", "Arva", "Fero", "Ste", "Nico", "Sax", "Cri", "Massi",
+  "Hocia", "Chiara", "Lu", "Dunde", "Vitto", "Tommo 🏳️‍🌈", "Jack", "Lele", "Feno"
+];
+const STORAGE_KEY = "bns-state-v1";
+const CODE_KEY = "babbo-natale-2026";
+const MAX_DRAW_ATTEMPTS = 5000;
+
+const $ = id => document.getElementById(id);
+
+const state = loadState();
+
+function loadState() {
+  const fallback = { names: [...DEFAULT_NAMES], exclusions: [], budget: "", date: "" };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return saved && Array.isArray(saved.names) ? { ...fallback, ...saved } : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+}
+
+function encode(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  const key = new TextEncoder().encode(CODE_KEY);
+  const mixed = bytes.map((b, i) => b ^ key[i % key.length]);
+  return btoa(String.fromCharCode(...mixed)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function decode(str) {
+  const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+  const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const key = new TextEncoder().encode(CODE_KEY);
+  const bytes = raw.map((b, i) => b ^ key[i % key.length]);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function isExcluded(a, b) {
+  return state.exclusions.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function drawPairs(names) {
+  for (let attempt = 0; attempt < MAX_DRAW_ATTEMPTS; attempt++) {
+    const receivers = shuffle(names);
+    const ok = names.every((g, i) => g !== receivers[i] && !isExcluded(g, receivers[i]));
+    if (ok) return names.map((g, i) => [g, receivers[i]]);
+  }
+  return null;
+}
+
+function linkFor(giver, receiver) {
+  const payload = { g: giver, r: receiver, b: state.budget.trim(), d: state.date.trim() };
+  const base = location.href.split("#")[0];
+  return `${base}#${encode(payload)}`;
+}
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function showError(msg) {
+  $("error").textContent = msg;
+  $("error").classList.toggle("hidden", !msg);
+}
+
+function el(tag, props = {}, children = []) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function renderNames() {
+  const chips = $("chips");
+  chips.replaceChildren();
+  if (!state.names.length) {
+    chips.append(el("div", { className: "empty", textContent: "Ancora nessun partecipante." }));
+  }
+  state.names.forEach(name => {
+    const remove = el("button", { type: "button", textContent: "×", title: `Rimuovi ${name}` });
+    remove.onclick = () => {
+      state.names = state.names.filter(n => n !== name);
+      state.exclusions = state.exclusions.filter(p => !p.includes(name));
+      update();
+    };
+    chips.append(el("span", { className: "chip" }, [name, remove]));
+  });
+
+  ["exA", "exB"].forEach(id => {
+    const sel = $(id);
+    const current = sel.value;
+    sel.replaceChildren(el("option", { value: "", textContent: "Scegli…" }),
+      ...state.names.map(n => el("option", { value: n, textContent: n })));
+    if (state.names.includes(current)) sel.value = current;
+  });
+
+  const exList = $("exList");
+  exList.replaceChildren(...state.exclusions.map(([a, b], i) => {
+    const remove = el("button", { type: "button", textContent: "✕", title: "Rimuovi" });
+    remove.onclick = () => { state.exclusions.splice(i, 1); update(); };
+    return el("li", {}, [`${a} ⇄ ${b}`, remove]);
+  }));
+}
+
+function update() {
+  saveState();
+  renderNames();
+  showError("");
+  $("results").classList.add("hidden");
+}
+
+function renderLinks(pairs) {
+  const list = $("links");
+  list.replaceChildren(...pairs.map(([giver, receiver]) => {
+    const url = linkFor(giver, receiver);
+    const copy = el("button", { className: "btn-ghost", type: "button", textContent: "Copia" });
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        toast(`Link di ${giver} copiato`);
+      } catch {
+        prompt(`Link di ${giver}:`, url);
+      }
+    };
+    const wa = el("button", { className: "wa", type: "button", textContent: "WhatsApp" });
+    wa.onclick = () => {
+      const text = `Ciao ${giver}! 🎅 Ecco il tuo Babbo Natale Segreto, apri il link per scoprire a chi fai il regalo: ${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    };
+    return el("li", {}, [el("span", { className: "name", textContent: giver }), copy, wa]);
+  }));
+  $("results").classList.remove("hidden");
+  $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function initOrganizer() {
+  $("budget").value = state.budget;
+  $("date").value = state.date;
+
+  $("addForm").onsubmit = e => {
+    e.preventDefault();
+    const name = $("nameInput").value.trim();
+    if (!name) return;
+    if (state.names.some(n => n.toLowerCase() === name.toLowerCase())) {
+      showError(`${name} c'è già.`);
+      return;
+    }
+    state.names.push(name);
+    $("nameInput").value = "";
+    update();
+    $("nameInput").focus();
+  };
+
+  $("addEx").onclick = () => {
+    const a = $("exA").value, b = $("exB").value;
+    if (!a || !b || a === b) { showError("Scegli due persone diverse."); return; }
+    if (isExcluded(a, b)) { showError("Questa coppia c'è già."); return; }
+    state.exclusions.push([a, b]);
+    update();
+  };
+
+  ["budget", "date"].forEach(id => $(id).oninput = e => { state[id] = e.target.value; saveState(); });
+
+  $("draw").onclick = () => {
+    if (state.names.length < 3) { showError("Servono almeno 3 partecipanti."); return; }
+    const pairs = drawPairs(state.names);
+    if (!pairs) { showError("Con queste coppie da evitare non esiste un'estrazione valida. Togline qualcuna."); return; }
+    showError("");
+    renderLinks(pairs);
+  };
+
+  renderNames();
+}
+
+function initParticipant(data) {
+  $("organizer").classList.add("hidden");
+  $("participant").classList.remove("hidden");
+  $("homeLink").classList.remove("hidden");
+  $("subtitle").textContent = "Il tuo biglietto segreto";
+  $("hello").textContent = `Ciao ${data.g}! 🎄`;
+
+  const open = () => {
+    const gift = $("gift");
+    gift.classList.add("shake");
+    setTimeout(() => {
+      $("closed").classList.add("hidden");
+      $("opened").classList.remove("hidden");
+      $("recipient").textContent = data.r;
+      const meta = $("meta");
+      if (data.b) meta.append(el("span", { textContent: `💶 Budget: ${data.b}` }));
+      if (data.d) meta.append(el("span", { textContent: `📅 ${data.d}` }));
+      burst();
+    }, 600);
+  };
+  $("gift").onclick = open;
+  $("gift").onkeydown = e => { if (e.key === "Enter" || e.key === " ") open(); };
+}
+
+const flakes = [];
+let extra = [];
+
+function snow() {
+  const c = $("snow"), ctx = c.getContext("2d");
+  const resize = () => { c.width = innerWidth; c.height = innerHeight; };
+  resize();
+  addEventListener("resize", resize);
+  for (let i = 0; i < 80; i++) {
+    flakes.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 2.5 + .5, s: Math.random() * .6 + .3, w: Math.random() * Math.PI * 2 });
+  }
+  const tick = () => {
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    flakes.forEach(f => {
+      f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * .3;
+      if (f.y > c.height) { f.y = -5; f.x = Math.random() * c.width; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    });
+    extra = extra.filter(p => p.life > 0);
+    extra.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += .15; p.life--;
+      ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 6, 6);
+    });
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function burst() {
+  const colors = ["#c8322f", "#e2b04a", "#2f6b4f", "#ffffff"];
+  for (let i = 0; i < 120; i++) {
+    extra.push({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - .5) * 12, vy: Math.random() * -10 - 2, life: 90, color: colors[i % colors.length] });
+  }
+}
+
+snow();
+const hash = location.hash.slice(1);
+let data = null;
+if (hash) {
+  try { data = decode(hash); } catch { data = null; }
+}
+if (data && data.g && data.r) {
+  initParticipant(data);
+} else {
+  initOrganizer();
+}
+</script>
+</body>
+</html>
